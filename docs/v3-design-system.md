@@ -77,7 +77,7 @@ No decorative rectangles, no duplicate readouts, no glow on the shutter.
 
 - Touch floor 44px everywhere; smallest printed text 9px = instrument engravings only.
 - No page scroll on any viewport; no horizontal overflow; safe-area insets respected.
-- BUILD == CACHE (`pocketroll-v3.0`); `ui/v3.css` in sw.js SHELL + CSS network-first.
+- BUILD == CACHE (`pocketroll-v3.1`); `ui/v3.css` in sw.js SHELL + CSS network-first.
 - Per-body viewfinder iron rule, latent→develop→contact-sheet ritual, data-driven shelves:
   untouched business logic.
 - Portrait room-claim contract: no auto margins on claim-measured housing children
@@ -89,3 +89,28 @@ No decorative rectangles, no duplicate readouts, no glow on the shutter.
 Rail layout preserved from V2 (face `display:contents`, instruments in column 2). V3 makes
 the column-2 card paper with compacted instrument type (24px numeral; 20px + 6/10px padding
 under 360px height) so the band fits 200px rails and browser-bar-class windows.
+
+## 8. Owner revision 1 — main camera composition (v3.1)
+
+Owner feedback after the first V3 review; incremental, not a restart:
+
+1. **No header.** The stagebar (brand + settings), the film-name overlay (`.vfmeta`) and the
+   faceplate engraving are gone from the DOM. Portrait keeps the top safe area empty and the
+   glass runs to it, edge to edge; the reclaimed height belongs to the finder.
+2. **One chin, two columns (portrait).** `.status` becomes the lower information section:
+   LEFT = the unified camera instrument (`.panel`) — FRAMES LEFT label, the remaining-exposure
+   numeral as the primary readout (clamp(38px,12.4vw,50px) PC Mono, orange), the roll's
+   arithmetic as one mono line, then a hairline into the secondary register (CAMERA / FILM /
+   ISO, label-left value-right, ellipsised); RIGHT = the original 35mm strip (sprockets,
+   divisions, numbers, edge print, selection) adapted to the right column, frames centred in
+   the well. Settings is not on the main screen: its entry is a round hairline chip beside the
+   close button in the camera-deck sheet head (`#openSettings` keeps its id and wiring).
+3. **Landscape keeps the rail proportions.** The chin dissolves (`display:contents`) so the
+   instrument card sits beside the glass (row 2) and the strip well under it (row 3) — a
+   stacked chin card would spend the rotated height and shrink the finder to the 100px floor.
+   The rail track cap drops 300px→248px: the taller chin's max-content used to grow the track
+   to its cap and squeeze the finder track below the 120px glass floor (rect overlap with the
+   chin on inset-emulated 667×375-class rows).
+4. Room-claim: the strip now lives inside the chin, so the portrait claim must not subtract it
+   twice (`stripIn` guard); landscape room measures the strip alone, as before, because the
+   panel is a side item in the rail.

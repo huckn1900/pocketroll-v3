@@ -29,40 +29,60 @@ body{background:var(--v3-face-2)}
   radial-gradient(rgba(242,232,216,.03) 1px, transparent 1.4px) 0 0/4px 4px,
   radial-gradient(rgba(0,0,0,.45) 1px, transparent 1.4px) 2px 2px/4px 4px,
   linear-gradient(180deg,#20180E 0%,#171009 100%)}
+/* ── v3 owner revision: the header is gone ───────────────────────────────────
+   No branding, no settings button, no gradient floating over the glass. The top
+   safe area is kept and left empty; the glass runs to it, edge to edge, and the
+   reclaimed height belongs to the finder. Landscape keeps the in-flow rail grid. */
 @media (orientation:portrait){
-  /* portrait: no side gutter, no top gutter — the top chrome overlays the glass */
-  body{padding-left:0; padding-right:0; padding-top:0}
+  body{padding-left:0; padding-right:0; padding-top:env(safe-area-inset-top)}
 }
 .vfbox{padding:0; border:0}
-/* portrait: the top chrome floats over the glass; landscape keeps the in-flow
-   stagebar inside the rail grid so nothing floats into the side safe areas */
-@media (orientation:portrait){
-  .stagebar{position:absolute; top:0; left:0; right:0;
-    padding:calc(10px + env(safe-area-inset-top)) 14px 30px;
-    background:linear-gradient(180deg, rgba(16,11,7,.82) 0%, rgba(16,11,7,0) 100%)}
-}
-.stagebar{z-index:6}
-.stagebar .brand{color:var(--v3-paper); opacity:.92; letter-spacing:.22em}
-.stagebar .brand .num{color:var(--v3-orange)}
-.stagebar .headbtn{min-height:44px; padding:0 14px; border-radius:10px;
-  border:1px solid var(--v3-line-d); background:rgba(16,11,7,.5);
-  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-  color:var(--v3-paper); font-family:var(--v3-disp)}
 .vfbox>.vf-stage{margin:0 auto; border-radius:0; box-shadow:none}
 /* no auto margins anywhere in the housing: finderSlack measures computed margins
    as resolved pixels, so an auto margin here starves the glass. The claim's leftover
-   space falls to the housing foot instead — dark throat between band and strip. */
-.faceplate{display:none}
+   space falls to the housing foot instead — dark throat between glass and chin. */
 
-/* the instrument band: paper, like the label on the body */
+/* ── the chin: ONE lower information section ─────────────────────────────────
+   LEFT  the unified camera instrument: the remaining-exposure number is the
+         primary readout; camera / film / ISO are its secondary register, printed
+         under a hairline like small print on a lens barrel.
+   RIGHT the loaded 35mm strip — the same sprockets, divisions, numbers, edge
+         print and selection as always, adapted to the right column.
+   Settings is not here: it moved into the camera deck sheet (one entry).        */
 .vfbox .status{background:var(--v3-paper); border-top:0;
-  padding:14px 16px 16px; color:var(--v3-ink)}
-.plate.counter .num{color:var(--v3-orange)}
-.plate.counter .lbl,.plate.counter .foot{color:var(--v3-ink-2)}
-.plate.counter .lbl{font-family:var(--v3-disp)}
-.instr .lbl{color:var(--v3-ink-2); font-family:var(--v3-disp)}
-.irow .val{color:var(--v3-ink)}
-.irow .val.mono{font-family:var(--v3-mono)}
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:12px; align-items:stretch; padding:14px 14px 16px; color:var(--v3-ink)}
+
+/* the instrument panel: two registers in one column */
+.panel{display:flex; flex-direction:column; min-width:0}
+.vfbox .status .plate{width:auto; min-width:0}
+/* primary — the number that changes */
+.plate.counter .lbl{font:700 10px/1 'PC Cond',sans-serif; letter-spacing:.22em;
+  color:var(--v3-ink-2); white-space:nowrap}
+.plate.counter .num{font:700 clamp(38px,12.4vw,50px)/0.95 'PC Mono',monospace;
+  color:var(--v3-orange); letter-spacing:.01em; margin-top:6px}
+/* the roll's arithmetic — one quiet mono line, spread to the panel's edges */
+.plate.counter .foot{flex-direction:row; justify-content:space-between; align-items:baseline;
+  gap:6px; width:100%; margin-top:7px; font:400 10px/1.2 'PC Mono',monospace;
+  letter-spacing:.09em; color:var(--v3-ink-2)}
+.plate.counter .foot span{white-space:nowrap}
+/* secondary register — camera / film / ISO, set like a specification line */
+.plate.instr{width:100%; margin-top:13px; padding-top:11px; gap:8px; align-items:stretch;
+  border-top:1px solid var(--v3-line)}
+.irow{justify-content:space-between; gap:10px; min-width:0}
+.irow .lbl{flex:none; font:700 9px/1.35 'PC Cond',sans-serif; letter-spacing:.2em;
+  color:var(--v3-ink-2)}
+.irow .val{flex:1; min-width:0; text-align:right; overflow:hidden; text-overflow:ellipsis;
+  font:700 13px/1.3 'PC Cond',sans-serif; letter-spacing:.05em; color:var(--v3-ink)}
+.irow .val.mono{font:700 12px/1.3 'PC Mono',monospace; letter-spacing:.08em}
+.irow .val svg{height:12px; width:auto; opacity:.75; vertical-align:-2px; margin-right:5px}
+
+/* the strip: the same machined well, now the chin's right column — the frames sit
+   centred in it, the sprocket rhythm runs along the well's own edges */
+.vfbox .status .strip{margin:0; padding:8px; border:0; border-radius:2px;
+  background:var(--v3-well); align-self:stretch; display:flex; align-items:center; min-width:0}
+.vfbox .status .frames{flex:1 1 auto; min-width:0; padding:6px 0}
+.vfbox .status .frame{width:104px; height:64px}
 
 /* film edge + thumb row stay machined: dark well, espresso island */
 .strip{background:var(--v3-well)}
@@ -114,6 +134,14 @@ body{background:var(--v3-face-2)}
   color:var(--v3-orange)}
 .deckhead{background:var(--v3-paper)}
 .deckhead .tab.on{background:var(--v3-ink); border-color:var(--v3-ink); color:var(--v3-paper)}
+/* settings' new home: one round entry beside the close button in the deck sheet —
+   the same hairline chip language as the close button, 44px to the touch */
+.deckhead .setbtn{float:right; width:44px; height:44px; margin-left:8px;
+  display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid var(--v3-line); border-radius:50%; background:transparent;
+  color:var(--v3-ink-2); cursor:pointer}
+.deckhead .setbtn:active{background:rgba(43,33,23,.08); color:var(--v3-ink)}
+.deckhead .setbtn svg{width:19px; height:19px}
 
 /* record cards and shelf cards: paper labels, quiet management */
 .roll-card{background:var(--v3-paper-2); border:1px solid var(--v3-line)}
@@ -165,18 +193,35 @@ body{background:var(--v3-face-2)}
 .jrow input:focus,.jrow textarea:focus{border-color:var(--v3-orange); outline:none}
 .journalcard .darkbtn{background:var(--v3-ink); border-color:var(--v3-ink); color:var(--v3-paper)}
 
-/* landscape: the paper instrument band becomes the rail's column-2 card */
+/* short portrait viewports (667-class phones with browser chrome): the chin tightens
+   first — the glass keeps its shape and the page never scrolls */
+@media (orientation:portrait) and (max-height:700px){
+  .vfbox .status{padding:10px 12px 12px; gap:10px}
+  .plate.counter .num{font-size:clamp(34px,11vw,44px)}
+  .plate.instr{margin-top:10px; padding-top:9px; gap:6px}
+}
+
+/* landscape: the chin dissolves into the rail — the instrument becomes a paper card
+   beside the glass, the strip well follows under it (mobile.css places the items) */
 @media (orientation:landscape){
-  .vfbox .status{background:var(--v3-paper); padding:10px 12px; border-radius:2px; gap:8px}
+  /* the portrait chin grid must not survive the rotation: the chin dissolves so its
+     two halves become rail grid items (mobile.css places them) */
+  .vfbox .status{display:contents}
+  .vfbox .status .panel{background:var(--v3-paper); padding:10px 12px; border-radius:2px;
+    gap:8px; color:var(--v3-ink)}
+  .vfbox .status .panel .plate.instr{margin-top:9px; padding-top:8px}
   .plate.counter .num{font-size:24px}
   .plate.counter .lbl,.plate.counter .foot{font-size:8px}
   .instr .lbl{font-size:8px}
   .irow .val{font-size:13px}
+  /* the rail column is narrow: a nowrap value would raise the chin's min-content past
+     the track cap and squeeze the finder track below the glass floor — let it wrap */
+  .irow .val{white-space:normal}
   .irow .val.mono{font-size:12px}
 }
 @media (orientation:landscape) and (max-height:360px){
   /* browser-bar class windows: the band shrinks with the v2 compaction contract */
-  .vfbox .status{padding:6px 10px}
+  .vfbox .status .panel{padding:6px 10px}
   .plate.counter .num{font-size:20px}
   .plate.counter .lbl,.plate.counter .foot{font-size:7px}
   .instr .lbl{font-size:7px}

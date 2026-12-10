@@ -667,7 +667,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
   /* The rail is a real column the page must never sit under, so its width is one value used
      in both places: the rail itself, and the body's right padding that reserves it. */
   :root{--rail:clamp(112px, 16vw, 138px)}
-  body{max-width:940px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,300px);
+  body{max-width:940px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,248px);
     gap:8px 14px;padding:calc(8px + env(safe-area-inset-top)) calc(var(--rail) + 8px + env(safe-area-inset-left) + env(safe-area-inset-right))
     calc(8px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));align-content:start}
   .head{grid-column:1/-1}
@@ -682,9 +682,10 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
   /* the right column IS the thumb column: the reading, the roll and DEVELOP all sit where the
      thumb that presses the shutter already is. It stays narrow on a rotated phone, so the
      counter plate keeps its width floor and the number still scales with it, as in portrait. */
-  .status{grid-column:2;grid-row:2;margin-top:0;align-self:start;--cw:clamp(104px, 13vw, 130px)}
+  /* v3 owner revision: the strip now lives inside the chin (.status) with the instrument
+     panel, so the rail places the chin as one card and DEVELOP follows it directly. */
+  .status{grid-column:2;grid-row:2;margin-top:0;align-self:start}
   .counter .foot{font-size:7px;letter-spacing:.08em;gap:3px;white-space:nowrap}
-  .strip{grid-column:2;grid-row:3}
   #developMain{grid-column:2;grid-row:4;margin-top:2px}
   /* the thumb rail: pinned to the right edge, three slots with the shutter dead centre. The
      two 1fr rows are equal by definition, so ARCHIVE is the exact midpoint between the top
@@ -1120,19 +1121,15 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
   </div>
 </div>
 
-<!-- v2 (phase 2.1): no masthead bar. The page opens on the instrument — brand and
-     settings float over the top of the room, above the finder glass (see .stagebar
-     inside .vfbox), the way a camera's own plate sits on the body, not on a website. -->
+<!-- v3 (owner revision): no masthead, no header, no branding over the glass. The page opens
+     on the instrument itself — the glass runs to the top safe area, edge to edge — and the
+     information below it is ONE lower section: the unified camera instrument on the left,
+     the loaded 35mm film strip on the right. Settings moved into the camera deck sheet. -->
 
 <!-- viewfinder: the film it is shooting, live feed inside. What appears on the glass is this
      body's own finder design (cameras.json `viewfinder`), not a shared interface. The exposure
      count is not repeated here — the FRAMES LEFT plate below is the only place it is stated. -->
 <div class="vfbox">
-  <div class="stagebar">
-    <div class="brand">POCKETROLL <span class="num">35</span></div>
-    <button class="headbtn" id="openSettings" aria-label="settings">SETTINGS</button>
-  </div>
-  <div class="vfmeta"><span class="filmname" id="vfFilm">GOLD 200</span></div>
   <div class="vf-stage" id="vfStage">
     <canvas id="viewfinder"></canvas>
     <div class="vf-glass"></div>
@@ -1146,26 +1143,28 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
     <!-- the exposure lock the body in hand really has: the housing states the meter is held -->
     <div class="vf-aelock" id="hudAeLock">AE-L</div>
   </div>
-  <!-- the face plate: what a real body engraves on its front below the finder window -->
-  <div class="faceplate" aria-hidden="true">35 MM · POCKETROLL 35</div>
-  <!-- v2: the instrument row lives on the face, in the chin under the glass — the
-       camera front carries its own readouts the way a real body prints them. -->
+  <!-- the chin of the face — ONE lower information section (owner revision).
+       LEFT: the unified camera instrument — the remaining-exposure number is the primary
+       readout; camera, film and ISO form its secondary technical register under a hairline.
+       RIGHT: the loaded roll — the same 35mm strip the main screen has always carried
+       (sprockets, divisions, numbers, edge print, selection), adapted to the right column. -->
   <div class="status">
-    <div class="plate counter" id="counterPlate">
-      <div class="num" id="counter">36</div>
-      <div class="lbl">FRAMES REMAINING</div>
-      <div class="foot"><span id="expTotal">OF 36 EXPOSURES</span><span id="shotDone">FRAME 00</span></div>
+    <div class="panel" id="instrPanel">
+      <div class="plate counter" id="counterPlate">
+        <div class="lbl">FRAMES LEFT</div>
+        <div class="num" id="counter">36</div>
+        <div class="foot"><span id="expTotal">OF 36 EXPOSURES</span><span id="shotDone">FRAME 00</span></div>
+      </div>
+      <div class="plate instr">
+        <div class="irow"><span class="lbl">CAMERA</span><span class="val" id="camModel">TRIP 35</span></div>
+        <div class="irow"><span class="lbl">FILM</span><span class="val"><span id="filmMark"></span><span id="filmLine">GOLD 200</span></span></div>
+        <div class="irow"><span class="lbl">ISO</span><span class="val mono" id="filmIso">200</span></div>
+      </div>
     </div>
-    <div class="plate instr">
-      <div class="irow"><span class="lbl">CAMERA</span><span class="val" id="camModel">TRIP 35</span></div>
-      <div class="irow"><span class="lbl">FILM</span><span class="val"><span id="filmMark"></span><span id="filmLine">GOLD 200</span></span></div>
-      <div class="irow"><span class="lbl">ISO</span><span class="val mono" id="filmIso">200</span></div>
-    </div>
+    <!-- the loaded roll itself -->
+    <div class="strip"><div class="frames" id="stripFrames"></div></div>
   </div>
 </div>
-
-<!-- the loaded roll itself -->
-<div class="strip"><div class="frames" id="stripFrames"></div></div>
 
 <!-- the one main-screen action that appears when the roll is done — shoot → develop is the ritual -->
 <button class="developbtn" id="developMain" style="display:none">DEVELOP ROLL · 36 EXPOSURES DONE</button>
@@ -1222,6 +1221,11 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
   <div class="sheet decksheet">
     <div class="deckhead">
       <button class="closebtn" data-close>✕</button>
+      <!-- v3 (owner revision): settings is no longer a header button — its entry lives in
+           this sheet, beside the close button. One control surface, no navigation bar. -->
+      <button class="setbtn" id="openSettings" aria-label="settings" title="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
       <div class="tabs">
         <button class="tab on" id="deckRollTab">THE ROLL</button>
         <button class="tab" id="deckCamTab">CAMERA BAG</button>

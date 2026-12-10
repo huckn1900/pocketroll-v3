@@ -556,13 +556,13 @@ body{background:var(--room); color:var(--ink-cream)}
    untouched — only the chrome around the glass tightens. */
 @media (max-height:700px){
   .vfbox{padding:6px 6px 0}
-  .stagebar{padding:4px 6px 6px}
   .vfbox .status{padding:8px 12px 12px}
 }
 /* landscape: the rail layout owns the composition. The v2 face slab would trap the
    instrument chin inside the finder column, so the slab dissolves (display:contents)
-   and the finder, the instruments and the strip become grid items of the rotated
-   page again — the rail receives them exactly as it was designed to. */
+   and the finder and the chin become grid items of the rotated page again — the
+   rail receives them exactly as it was designed to. v3 owner revision: the chin
+   now carries the instrument panel AND the strip as one column-2 card. */
 @media (orientation:landscape){
   /* this file loads after the page's own <style>, so the body padding shorthand here
      would otherwise cancel the rail reservation the rotated layout needs */
@@ -571,13 +571,14 @@ body{background:var(--room); color:var(--ink-cream)}
     padding-top:calc(8px + env(safe-area-inset-top));
     padding-bottom:calc(8px + env(safe-area-inset-bottom))}
   .vfbox{display:contents; border:0; background:none; padding:0}
-  .stagebar{grid-column:1; grid-row:1; padding:2px 2px 8px}
   .vfbox>.vf-stage{grid-column:1; grid-row:2; margin:0 auto}
-  .faceplate{display:none}
-  .vfbox .status{grid-column:2; grid-row:2; margin:0; align-self:start; border-top:0;
-    padding:0 0 10px; flex-direction:column; align-items:flex-start; gap:10px}
-  .instr{align-items:flex-start}
-  .irow{justify-content:flex-start}
+  /* v3 owner revision: in the rail the chin's two halves are separate grid items —
+     the instrument card sits BESIDE the glass (row 2, spending width not height),
+     the strip well follows UNDER it (row 3), exactly as the old rail did. A stacked
+     chin card here would spend the rotated height and shrink the finder. */
+  .vfbox .status{display:contents}
+  .vfbox .status .panel{grid-column:2; grid-row:2; align-self:start}
+  .vfbox .status .strip{grid-column:2; grid-row:3; align-self:start; margin:0}
 }
 /* 320-class widths: the instrument values wrap instead of pushing the page sideways */
 @media (max-width:359px){

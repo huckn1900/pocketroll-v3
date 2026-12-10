@@ -19,7 +19,9 @@ function filmFits(f, cam){ return filmFormats(f).includes(camFilmFormat(cam)); }
 function applyFilm(f){
   state.film = f;
   engine.setCombo(state.cam, f);
-  $('vfFilm').textContent = f.name.toUpperCase();
+  // v3 owner revision: the glass overlay (.vfmeta) is gone — the film identity now lives
+  // once, in the instrument panel. The guard keeps this total for any build that lacks it.
+  const vfEl = $('vfFilm'); if (vfEl) vfEl.textContent = f.name.toUpperCase();
   // the nameplate prints the same noun in the same face; ISO is a number, so it stays mono
   $('filmLine').textContent = ((f.brand ? f.brand + ' ' : '') + f.name).toUpperCase();
   $('filmIso').textContent = String(f.iso);
@@ -32,7 +34,7 @@ function applyFilm(f){
 function unloadFilm(){
   state.film = null;
   engine.setCombo(state.cam, null);
-  $('vfFilm').textContent = 'NO FILM';
+  const vfEl = $('vfFilm'); if (vfEl) vfEl.textContent = 'NO FILM';
   $('filmLine').textContent = 'NO FILM';
   $('filmIso').textContent = '—';
   $('filmMark').innerHTML = '';

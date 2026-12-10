@@ -829,6 +829,9 @@ function landscapeRoom(){
      what this function sizes — and on very short rotated screens that circle converged on
      a page taller than the viewport. Heights are stable layout facts, so this is not. */
   let below = 0;
+  /* v3 owner revision: in the rail the strip is the only fixed thing UNDER the glass row —
+     the instrument card sits beside the finder (its own grid item), so the room the box may
+     take is viewport minus the strip and the develop bar, as the old rail measured it */
   const strip = document.querySelector('.strip');
   if (strip && strip.offsetParent !== null) below += strip.offsetHeight + 12;
   const dev = $('developMain');
@@ -901,12 +904,15 @@ function renderViewfinder(){
       const statusMT = statusEl ? parseFloat(getComputedStyle(statusEl).marginTop) || 0 : 0;
       const devH = (dev && dev.offsetParent !== null) ? dev.offsetHeight + (parseFloat(getComputedStyle(dev).marginTop) || 0) : 0;
       /* 70px is the physical floor for the glass: on the shortest real window (an SE-class
-         phone with browser bars AND the home-indicator inset) the header, the plate and the
-         filmstrip together already spend most of the screen. */
+         phone with browser bars AND the home-indicator inset) the chin and the filmstrip
+         together already spend most of the screen. */
       const statusIn = statusEl ? housing.contains(statusEl) : false;
+      /* v3 owner revision: the strip now sits INSIDE the chin (.status) beside the
+         instrument panel — counting it a second time here would double-spend its height */
+      const stripIn = stripEl ? housing.contains(stripEl) : false;
       const room = Math.max(70, Math.floor(innerHeight - pb - vfTop
         - (statusIn ? 0 : statusH + statusMT)
-        - (stripEl.offsetHeight + stripMT) - devH));
+        - (stripIn ? 0 : stripEl.offsetHeight + stripMT) - devH));
       if (housing.style.height !== room + 'px') housing.style.height = room + 'px';
       /* v2: the face slab carries the stagebar above the glass and the instrument chin
          below it, and the stage is a shrinkable flex item — so the glass is whatever the
@@ -2188,7 +2194,7 @@ const MANUAL_EDITION = '05';
    shipped with, so a stale cached app says a newer one exists instead of quietly staying
    behind — the user reloads on purpose rather than serving old code forever. BUILD and
    CACHE must be equal in any shipped commit: bump the two together, never apart. */
-const BUILD = 'pocketroll-v3.0';
+const BUILD = 'pocketroll-v3.1';
 async function checkNewVersion(){
   try {
     const res = await fetch('sw.js?cb=' + Date.now(), { cache: 'no-store' }); // a query bypasses the SW
