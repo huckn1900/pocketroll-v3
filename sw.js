@@ -4,8 +4,8 @@
    Test pages and query-param URLs bypass the SW entirely.
    CACHE is bumped on every deploy; app.js compares it with its own BUILD and shows a
    RELOAD notice when the shipped build is older than this cache name. */
-const CACHE = 'pocketroll-v65.4'; // app.js compares BUILD with this; bump the two together when shipping a release users should reload for
-const SHELL = ['./', 'index.html', 'app.js', 'ui/mobile.css',
+const CACHE = 'pocketroll-v3.0'; // app.js compares BUILD with this; bump the two together when shipping a release users should reload for
+const SHELL = ['./', 'index.html', 'app.js', 'ui/mobile.css', 'ui/v3.css',
   'storage/database.js', 'storage/journal.js', 'storage/current-roll.js', 'storage/archive.js', 'storage/backup.js',
   'film/roll-manager.js', 'film/development.js',
   'camera/viewfinder.js', 'camera/camera-manager.js', 'camera/capture.js', 'camera/shutter-voice.js', 'camera/self-timer.js',

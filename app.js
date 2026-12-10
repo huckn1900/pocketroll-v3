@@ -877,7 +877,7 @@ function renderViewfinder(){
     box = gate ? box : feed;
     /* the page column's width is a layout fact (body is capped at 560 minus its padding);
        reading the stage's own width would be circular once this branch narrows it. */
-    const pageW = Math.max(120, Math.min(innerWidth, 560) - 52);
+    const pageW = Math.max(120, Math.min(innerWidth, 560)); // v3: glass runs edge to edge
     const housing = stage.parentElement;
     const stripEl = document.querySelector('.strip');
     /* landscape hands the composition to the rail grid (the face is display:contents
@@ -2188,7 +2188,7 @@ const MANUAL_EDITION = '05';
    shipped with, so a stale cached app says a newer one exists instead of quietly staying
    behind — the user reloads on purpose rather than serving old code forever. BUILD and
    CACHE must be equal in any shipped commit: bump the two together, never apart. */
-const BUILD = 'pocketroll-v65.4';
+const BUILD = 'pocketroll-v3.0';
 async function checkNewVersion(){
   try {
     const res = await fetch('sw.js?cb=' + Date.now(), { cache: 'no-store' }); // a query bypasses the SW
