@@ -2,6 +2,8 @@ shot*.png
 # delivered artifacts & test screenshots
 pocketroll-src*/
 *.zip
+releases/
+archive/
 test/out-*.png
 test/out-*.jpg
 test/probe-expr.txt
